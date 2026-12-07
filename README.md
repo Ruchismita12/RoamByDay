@@ -52,7 +52,7 @@ uvicorn app:app --reload --host 127.0.0.1 --port 8000
 
 4. Open the web UI
 
-Visit http://127.0.0.1:8000 in your browser to use the RoamByDay frontend.
+Visit https://roambyday-an-ai-trip-planner.onrender.com/ in your browser to use the RoamByDay frontend.
 
 Choose **Open in new tab** on a saved trip to edit its schedule, track bookings and expenses, or share an itinerary snapshot. Drafts autosave in the browser. **Save changes** updates the saved trip. Travel companions can send suggestion links back for review. Recipients need access to the app's URL, so use a reachable deployment to share beyond localhost.
 
