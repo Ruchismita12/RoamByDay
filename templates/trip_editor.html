@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit saved trip | RoamByDay</title>
+    <link rel="icon" href="/static/roambyday.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="{{ static_asset('style.css') }}">
+</head>
+<body>
+    <main class="wrap" id="savedTripEditor" data-trip-id="{{ saved_trip_id }}">
+        <header class="site-header">
+            <a class="wordmark" href="/"><img src="/static/roambyday.svg" width="36" height="36" alt=""> RoamByDay</a>
+            <a class="header-link" href="/#saved-section">Back to saved trips</a>
+        </header>
+        <section class="result-section" id="editorNotice" hidden aria-labelledby="editorNoticeTitle">
+            <h1 id="editorNoticeTitle">Saved trip unavailable</h1>
+            <p class="trip-note" id="editorNoticeMessage" role="status"></p>
+        </section>
+        {% include "trip_workspace.html" %}
+        {% include "trip_revision.html" %}
+    </main>
+    {% include "trip_scripts.html" %}
+</body>
+</html>

@@ -1,0 +1,55 @@
+            <section id="resultSection" class="result-section hidden" aria-labelledby="result-title">
+                <div class="result-header">
+                    {% if saved_trip_id is defined %}
+                    <h1 id="result-title" tabindex="-1">Edit saved trip</h1>
+                    {% else %}
+                    <h2 id="result-title" tabindex="-1">Your RoamByDay itinerary</h2>
+                    {% endif %}
+                    <div class="result-actions">
+                        <button type="button" id="saveTrip">{{ "Save changes" if saved_trip_id is defined else "Save trip" }}</button>
+                        <button type="button" class="copy-btn" id="copyTrip">Copy</button>
+                        <button type="button" class="download-btn" id="printTrip">Print / Save PDF</button>
+                    </div>
+                </div>
+                <p id="tripStatus" class="trip-note" role="status"></p>
+                {% if saved_trip_id is defined %}{% include "trip_tools.html" %}{% endif %}
+                {% if saved_trip_id is defined %}<details class="trip-panel"><summary>Original trip recommendations</summary>{% endif %}
+                <div id="pdfContent" class="pdf-content">
+                    <div id="resultBox" class="result-box"></div>
+                    <div id="printEdits" hidden></div>
+                </div>
+                {% if saved_trip_id is defined %}</details>{% endif %}
+                <section class="trip-panel" aria-labelledby="edit-title">
+                    <div class="trip-heading"><h3 id="edit-title">Day-by-day editor</h3><button type="button" id="addTripDay">Add day</button></div>
+                    {% if saved_trip_id is defined %}
+                    <p class="trip-note">Drag activities to reorder them or move them between days. The activity controls also work with touch and keyboard.</p>
+                    <ul id="scheduleWarnings" class="trip-note schedule-warnings" aria-live="polite"></ul>
+                    {% endif %}
+                    <div id="tripDays" class="day-grid"></div>
+                </section>
+                <details class="trip-panel" id="tripMapPanel">
+                    <summary>Trip map</summary>
+                    <p class="trip-note" id="mapStatus">Add hotel and activity pins by selecting a stop and clicking the map.</p>
+                    <div class="trip-toolbar">
+                        <label>Hotel name<input id="hotelPinName" maxlength="100" placeholder="Hotel or other stay"></label>
+                        <button type="button" id="addHotelPin">Add hotel pin</button>
+                        <button type="button" id="cancelPin" hidden>Cancel pin</button>
+                    </div>
+                    <form id="pinCoordinates" class="trip-toolbar" hidden>
+                        <label>Latitude<input id="pinLat" type="number" min="-90" max="90" step="any" required></label>
+                        <label>Longitude<input id="pinLng" type="number" min="-180" max="180" step="any" required></label>
+                        <button type="submit">Place pin</button>
+                    </form>
+                    <div id="tripMap" aria-label="Trip map"></div>
+                    <ul id="mapLegs" class="trip-note"></ul>
+                </details>
+                <details class="trip-panel" open>
+                    <summary>Estimated budget</summary>
+                    <div class="trip-toolbar">
+                        <label>Budget limit (INR)<input id="budgetTarget" type="number" min="1" step="1"></label>
+                        <label>Display currency<select id="budgetCurrency"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option>AED</option><option>THB</option><option>CHF</option></select></label>
+                    </div>
+                    <div id="budgetRows" class="trip-grid"></div>
+                    <p id="budgetSummary" class="trip-note" aria-live="polite"></p>
+                </details>
+            </section>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Shared itinerary | RoamByDay</title>
+    <link rel="stylesheet" href="{{ static_asset('style.css') }}">
+    <script defer src="{{ static_asset('trip_links.js') }}"></script>
+    <script defer src="{{ static_asset('shared_trip.js') }}"></script>
+</head>
+<body>
+    <main class="wrap shared-trip" id="sharedTrip">
+        <header class="site-header"><a class="wordmark" href="/">RoamByDay</a></header>
+        <section class="result-section" aria-labelledby="sharedTitle">
+            <h1 id="sharedTitle">Shared itinerary</h1>
+            <p class="trip-note" id="sharedStatus" role="status"></p>
+            <div id="sharedDays" class="day-grid"></div>
+        </section>
+        <section id="suggestionPanel" class="result-section" hidden aria-labelledby="suggestionTitle">
+            <h2 id="suggestionTitle">Suggest changes</h2>
+            <p class="trip-note">Write the updated activities for one day. Send the suggestion link to the trip owner for review.</p>
+            <form class="trip-toolbar" id="makeSuggestion">
+                <label>Day<select id="suggestionDay"></select></label>
+                <label>Activities, one per line<textarea id="suggestionText" maxlength="5000" rows="5" required></textarea></label>
+                <button type="submit">Create suggestion link</button>
+            </form>
+            <div class="trip-toolbar" id="suggestionOutput" hidden>
+                <label>Suggestion link<input id="suggestionOutputLink" type="url" readonly></label>
+                <button type="button" id="copySuggestion">Copy link</button>
+            </div>
+            <p class="trip-note" id="suggestionStatus" role="status"></p>
+        </section>
+    </main>
+</body>
+</html>

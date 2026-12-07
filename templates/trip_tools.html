@@ -1,0 +1,55 @@
+﻿<section class="trip-panel" id="editorTools" aria-labelledby="editor-tools-title">
+    <div class="trip-heading">
+        <h2 id="editor-tools-title">Trip tools</h2>
+        <div class="trip-toolbar">
+            <button type="button" id="undoTrip" disabled>Undo last edit</button>
+            <button type="button" id="offlineTrip">Make available offline</button>
+        </div>
+    </div>
+    <p class="trip-note" id="editorToolsStatus" role="status"></p>
+    <details class="trip-panel">
+        <summary>Share and review suggestions</summary>
+        <div class="trip-toolbar">
+            <label>Read-only itinerary link<input id="shareTripLink" type="url" readonly></label>
+            <button type="button" id="copyShareTrip">Copy share link</button>
+        </div>
+        <p class="trip-note">Anyone with the link can view this itinerary snapshot. Booking records and expenses stay on this device.</p>
+        <form class="trip-toolbar" id="reviewSuggestion">
+            <label>Suggestion link<input id="suggestionLink" type="url" required></label>
+            <button type="submit">Review suggestion</button>
+        </form>
+        <div id="suggestionPreview" hidden>
+            <p id="suggestionSummary"></p>
+            <ol id="suggestionActivities"></ol>
+            <div class="trip-toolbar">
+                <button type="button" id="applySuggestion">Apply changes</button>
+                <button type="button" id="dismissSuggestion">Dismiss</button>
+            </div>
+        </div>
+        <p class="trip-note" id="shareStatus" role="status"></p>
+    </details>
+    <details class="trip-panel">
+        <summary>Booking organizer</summary>
+        <form class="trip-grid" id="bookingForm">
+            <label>Type<select name="type"><option>Flight</option><option>Stay</option><option>Activity</option><option>Transport</option><option>Other</option></select></label>
+            <label>Booking name<input name="title" required maxlength="100"></label>
+            <label>Confirmation number<input name="reference" maxlength="80"></label>
+            <label>Cancellation deadline<input name="deadline" type="date"></label>
+            <div class="trip-toolbar"><button type="submit">Add booking</button><button type="button" data-cancel hidden>Cancel edit</button></div>
+        </form>
+        <div class="day-grid" id="bookingList"></div>
+    </details>
+    <details class="trip-panel">
+        <summary>Actual expenses and split</summary>
+        <form class="trip-grid" id="expenseForm">
+            <label>Expense<input name="title" required maxlength="100"></label>
+            <label>Category<select name="category"><option>Flights</option><option>Stays</option><option>Transport</option><option>Food</option><option>Activities</option></select></label>
+            <label>Amount (INR)<input name="amount" type="number" min="0.01" max="1000000000" step="0.01" required></label>
+            <label>Date<input name="date" type="date"></label>
+            <div class="trip-toolbar"><button type="submit">Add expense</button><button type="button" data-cancel hidden>Cancel edit</button></div>
+        </form>
+        <div class="trip-toolbar"><label>Travelers splitting costs<input id="expenseTravelers" type="number" min="1" max="100" step="1" required></label></div>
+        <p class="trip-note" id="expenseSummary" aria-live="polite"></p>
+        <div class="day-grid" id="expenseList"></div>
+    </details>
+</section>

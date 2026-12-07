@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A day-by-day trip plan built around your budget and interests.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RoamByDay">
+    <meta property="og:title" content="RoamByDay | AI Trip Planner &amp; Day-by-Day Itineraries">
+    <meta property="og:description" content="A day-by-day trip plan built around your budget and interests.">
+    <title>RoamByDay | AI Trip Planner &amp; Day-by-Day Itineraries</title>
+    <link rel="icon" href="/static/roambyday.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="{{ static_asset('style.css') }}">
+</head>
+<body>
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="scenery" aria-hidden="true">
+                <div class="scene fuji active"></div>
+                <div class="scene amalfi"></div>
+                <div class="scene cappadocia"></div>
+                <div class="scene switzerland"></div>
+                <div class="scene santorini"></div>
+                <div class="scene lapland"></div>
+            </div>
+            <header class="site-header wrap">
+                <a class="wordmark" href="/" aria-label="RoamByDay home"><img src="/static/roambyday.svg" width="36" height="36" alt=""> RoamByDay</a>
+                <a class="header-link" href="#planner">Plan a trip <span aria-hidden="true">&#8599;</span></a>
+            </header>
+            <div class="hero-content wrap">
+                <p class="eyebrow"><span></span> AI travel planner</p>
+                <h1 id="hero-title">Your next trip<br>starts <em>here.</em></h1>
+                <p class="hero-copy">A day-by-day trip plan built around your budget and interests.</p>
+                <div class="destination-controls" role="group" aria-label="Background destination">
+                    <button class="scene-choice" type="button" aria-pressed="true"><span class="scene-thumb fuji"></span><span>Mount Fuji</span></button>
+                    <button class="scene-choice" type="button" aria-pressed="false"><span class="scene-thumb amalfi"></span><span>Amalfi Coast</span></button>
+                    <button class="scene-choice" type="button" aria-pressed="false"><span class="scene-thumb cappadocia"></span><span>Cappadocia</span></button>
+                    <button class="scene-choice" type="button" aria-pressed="false"><span class="scene-thumb switzerland"></span><span>Switzerland</span></button>
+                    <button class="scene-choice" type="button" aria-pressed="false"><span class="scene-thumb santorini"></span><span>Santorini, Greece</span></button>
+                    <button class="scene-choice" type="button" aria-pressed="false"><span class="scene-thumb lapland"></span><span>Lapland</span></button>
+                    <button class="motion-toggle" type="button" aria-label="Pause scenery" title="Pause scenery"><span aria-hidden="true">&#10074;&#10074;</span></button>
+                </div>
+            </div>
+        </section>
+
+        <div class="wrap planner-layout">
+            <section class="planner-card" id="planner" aria-labelledby="planner-title">
+                <div class="planner-heading">
+                    <img src="/static/roambyday.svg" width="42" height="42" alt="">
+                    <div>
+                        <h2 id="planner-title">Where to?</h2>
+                        <p>Flying from Mumbai by default. Add your dates, budget, or a different departure city.</p>
+                    </div>
+                </div>
+                <form id="plannerForm">
+                    <details class="trip-details">
+                        <summary>Trip details <small>optional</small></summary>
+                        <div class="trip-grid">
+                            <label>Destination<input id="tripDestination" maxlength="100" placeholder="Tokyo, Japan"></label>
+                            <label>Departure city<input id="tripOrigin" maxlength="100" placeholder="Mumbai"></label>
+                            <label>Start date<input id="tripStart" type="date"></label>
+                            <label>End date<input id="tripEnd" type="date"></label>
+                            <label>Travelers<input id="tripTravelers" type="number" min="1" max="100" placeholder="2"></label>
+                            <label>Total budget (INR)<input id="tripLimit" type="number" min="1" step="1" placeholder="100000"></label>
+                            <label>Travel pace<select id="tripPace"><option value="">Any pace</option><option>Relaxed</option><option>Balanced</option><option>Busy</option></select></label>
+                        </div>
+                    </details>
+                    <div class="input-area">
+                        <label class="sr-only" for="userInput">Describe your trip</label>
+                        <textarea id="userInput" rows="3" placeholder="Plan a week in Japan from Mumbai in April, including flights, hotels and sightseeing..."></textarea>
+                        <div class="form-actions">
+                            <button id="sendBtn" type="submit">
+                                <span id="btnText">Generate itinerary <span aria-hidden="true">&#8599;</span></span>
+                                <span id="btnLoader" class="hidden">Planning your trip <span class="loader" aria-hidden="true"></span></span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                <div class="quick-prompts">
+                    <span>Try a prompt</span>
+                    <button type="button" onclick="setPrompt('Plan a 7-day Japan trip from Mumbai with flights, hotels and sightseeing.')">Japan in 7 days</button>
+                    <button type="button" onclick="setPrompt('Plan a 5-day Dubai trip from Mumbai with flights, hotels and sightseeing.')">Dubai getaway</button>
+                    <button type="button" onclick="setPrompt('Plan a week in Thailand from Mumbai with budget hotels and sightseeing.')">Thailand on a budget</button>
+                    <button type="button" onclick="setPrompt('Give me all country flight info.')">Global flights</button>
+                </div>
+                <p id="errorBox" class="error-box hidden" role="alert"></p>
+            </section>
+
+            <section id="reviewSection" class="result-section hidden" aria-labelledby="reviewTitle">
+                <div class="result-header"><h2 id="reviewTitle" tabindex="-1">Review your draft itinerary</h2></div>
+                <div class="pdf-content"><div id="draftBox" class="result-box"></div></div>
+                <form id="reviewForm" class="trip-panel">
+                    <p id="approvalRequest" class="trip-note"></p>
+                    <label for="approvalFeedback">Revision feedback</label>
+                    <textarea id="approvalFeedback" rows="3"></textarea>
+                    <div class="result-actions">
+                        <button type="submit" id="approveBtn">Approve draft</button>
+                        <button type="submit" id="reviseBtn">Request changes</button>
+                    </div>
+                    <p id="reviewError" class="error-box hidden" role="alert"></p>
+                </form>
+            </section>
+
+            {% include "trip_workspace.html" %}
+            <section class="result-section" id="saved-section" aria-labelledby="saved-title">
+                <div class="trip-heading"><h2 id="saved-title">Saved trips</h2></div>
+                <p class="trip-note" id="savedStatus" role="status">Saved trips stay in this browser. Add two trips to compare them.</p>
+                <div id="savedTrips" class="day-grid"></div>
+                <section id="savedComparison" aria-labelledby="comparison-title" hidden>
+                    <h3 id="comparison-title">Trip comparison</h3>
+                    <div id="tripComparison" class="compare-grid"></div>
+                </section>
+            </section>
+            {% include "trip_revision.html" %}
+            <footer><a href="/">RoamByDay</a><span>AI travel planner</span></footer>
+        </div>
+    </main>
+    {% include "trip_scripts.html" %}
+    <script defer src="{{ static_asset('script.js') }}"></script>
+</body>
+</html>
